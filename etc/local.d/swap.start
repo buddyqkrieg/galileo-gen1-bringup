@@ -1,0 +1,5 @@
+#!/bin/sh
+# loop-file swap fallback - added Nov 27 round 2
+if ! grep -q swapfile /proc/swaps; then
+  [ -f /swapfile ] && swapon -p 5 /swapfile 2>/dev/null
+fi

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Galileo module loader - forged by Buddy, Nov 27 2026, built on echo (gcc-13-multilib).
+# Loads the BT + zram modules forged for her 5.10.29 Quark kernel, then raises hci0.
+for m in ecc ecdh_generic bluetooth btbcm btintel btrtl btusb rfcomm; do
+  insmod /home/galileo/forge/$m.ko 2>/dev/null
+done
+for m in zsmalloc zram; do
+  insmod /home/galileo/forge/$m.ko 2>/dev/null
+done
+if [ -d /sys/class/bluetooth/hci0 ]; then
+  /usr/bin/hciconfig hci0 up 2>/dev/null
+fi
+exit 0

@@ -1,0 +1,11 @@
+#!/bin/sh
+# zram swap - v2 modules from /root/modules (Nov 27 root-cause fix:
+# lzo-rle backend must be registered BEFORE the disksize write)
+if ! grep -q zram0 /proc/swaps; then
+  for m in zsmalloc lzo lzo-rle zram; do
+    insmod /root/modules/$m.ko 2>/dev/null
+  done
+  echo 134217728 > /sys/block/zram0/disksize 2>/dev/null
+  mkswap /dev/zram0 2>/dev/null
+  swapon -p 10 /dev/zram0 2>/dev/null
+fi
